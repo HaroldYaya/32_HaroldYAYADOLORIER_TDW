@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block titulo %} Slider {% endblock %}
+
+{% block contenido %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+
+<section class="mx-auto max-w-4xl px-4 py-10 font-body text-text-soft">
+
+  <p class="font-mono-ui text-xs text-syntax-pink">// slider.html</p>
+  <h2 class="mb-6 text-2xl font-semibold text-text-soft">Bitacora de un proyecto</h2>
+
+  <div id="slider" class="slider-frame" aria-roledescription="carrusel" aria-label="Bitacora de desarrollo">
+
+    <!-- barra tipo "pestañas" de editor -->
+    <div class="flex items-center justify-between border-b border-editor-tab bg-editor-panel px-4 py-2">
+      <span id="slide-tag" class="font-mono-ui text-xs text-syntax-blue"></span>
+      <span id="slide-counter" class="font-mono-ui text-xs text-text-soft/50"></span>
+    </div>
+
+    <!-- escenario de imagenes -->
+    <div class="relative h-64 w-full overflow-hidden md:h-96">
+      {% for slide in slides %}
+      <img
+        src="{{ url_for('static', filename='img/' ~ slide.file) }}"
+        alt="{{ slide.title }}"
+        class="slide-img {{ 'is-active' if loop.first else '' }}"
+        data-index="{{ loop.index0 }}"
+      />
+      {% endfor %}
+
+      <button id="prev-btn" type="button" class="nav-btn absolute left-3 top-1/2 -translate-y-1/2" aria-label="Anterior">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+      </button>
+      <button id="next-btn" type="button" class="nav-btn absolute right-3 top-1/2 -translate-y-1/2" aria-label="Siguiente">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+      </button>
+
+      <div class="absolute inset-x-0 bottom-0 h-0.5 bg-editor-bg/60">
+        <div id="progress-bar" class="h-full w-0 bg-syntax-pink"></div>
+      </div>
+    </div>
+
+    <!-- pie: "comentario" descriptivo -->
+    <div class="border-t border-editor-tab bg-editor-panel px-4 py-4">
+      <h3 id="slide-title" class="text-base font-semibold text-text-soft"></h3>
+      <p id="slide-desc" class="mt-1 text-sm text-text-soft/70"></p>
+
+      <nav id="dots" class="mt-4 flex items-center gap-2" aria-label="Ir a una diapositiva especifica"></nav>
+    </div>
+
+    <p id="live-region" class="sr-only" aria-live="polite"></p>
+  </div>
+
+  <p class="mt-4 text-xs text-text-soft/40">
+    Autoplay activo &middot; se pausa al pasar el mouse &middot; flechas del teclado &larr; &rarr;
+  </p>
+
+</section>
+
+<script id="slides-data" type="application/json">{{ slides | tojson }}</script>
+
+{% endblock %}
+
+{% block js %}
+<script src="{{ url_for('static', filename='js/slider.js') }}"></script>
+{% endblock %}

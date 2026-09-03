@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --color-editor-bg: #1a1d24;
+  --color-editor-panel: #22262e;
+  --color-editor-tab: #2a2f3a;
+  --color-syntax-blue: #61afef;
+  --color-syntax-pink: #c678dd;
+  --color-text-soft: #e3e6eb;
+  --font-mono-ui: "JetBrains Mono", monospace;
+  --font-body: "Inter", sans-serif;
+}
+
+@layer components {
+  .slider-frame {
+    @apply relative overflow-hidden rounded-xl border border-editor-tab bg-editor-bg shadow-2xl;
+  }
+
+  .slide-img {
+    @apply absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700 ease-in-out;
+  }
+
+  .slide-img.is-active {
+    @apply opacity-100;
+  }
+
+  .tab-dot {
+    @apply h-1.5 w-6 rounded-full bg-text-soft/20 transition-all duration-300;
+  }
+
+  .tab-dot.is-active {
+    @apply w-10 bg-syntax-blue;
+  }
+
+  .nav-btn {
+    @apply flex h-10 w-10 items-center justify-center rounded-md border border-text-soft/15 bg-editor-bg/70 text-text-soft backdrop-blur transition hover:border-syntax-blue hover:text-syntax-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-syntax-blue;
+  }
+}
