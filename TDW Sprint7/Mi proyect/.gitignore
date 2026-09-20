@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+.env
+app/static/uploads/*
+app/static/processed/*
+!app/static/uploads/.gitkeep
+!app/static/processed/.gitkeep

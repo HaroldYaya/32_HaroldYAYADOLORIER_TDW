@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Resultado - Optimizador de Imágenes{% endblock %}
+
+{% block content %}
+  <h1>✅ Imagen procesada con éxito</h1>
+
+  <div class="result-card">
+    <p><strong>Nombre:</strong> {{ resultado.nombre }}</p>
+    <p><strong>Correo:</strong> {{ resultado.correo }}</p>
+    <p><strong>Descripción:</strong> {{ resultado.descripcion }}</p>
+    <p><strong>Fecha de procesamiento:</strong> {{ resultado.fecha }}</p>
+
+    <hr>
+
+    <h3>Resultado de la optimización</h3>
+    <table>
+      <tr><td>Archivo original</td><td>{{ resultado.original_filename }}</td></tr>
+      <tr><td>Peso original</td><td>{{ resultado.original_size_kb }} KB</td></tr>
+      <tr><td>Peso optimizado</td><td>{{ resultado.optimized_size_kb }} KB</td></tr>
+      <tr><td>Reducción</td><td>{{ resultado.reduccion_pct }}%</td></tr>
+    </table>
+
+    <img class="result-img" src="{{ url_for('static', filename='processed/' ~ resultado.processed_filename) }}" alt="Imagen optimizada">
+  </div>
+
+  <a href="{{ url_for('imagenes.index') }}" class="back-link">⬅ Procesar otra imagen</a>
+{% endblock %}
